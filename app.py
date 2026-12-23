@@ -1264,41 +1264,21 @@ def get_seats(show_id):
 # ============================================
 
 def _build_otp_html(otp):
-    """Render the branded HTML email body for Bookora OTP verification."""
+    """Render a plain, transactional-style HTML email body for OTP verification.
+
+    Deliberately minimal (no gradients, emoji, banners or marketing footer):
+    promotional-looking HTML sent from a freemail sender is far more likely to
+    be filed as spam.
+    """
     return f"""<!DOCTYPE html>
 <html>
-<head>
-    <style>
-        body {{ font-family: 'Inter', Arial, sans-serif; margin: 0; padding: 0; background-color: #FAF9F8; }}
-        .container {{ max-width: 600px; margin: 40px auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(42, 37, 32, 0.08); }}
-        .header {{ background: linear-gradient(135deg, #D4A59A 0%, #C89B8E 100%); padding: 40px 30px; text-align: center; }}
-        .header h1 {{ color: white; margin: 0; font-size: 32px; font-weight: 600; letter-spacing: 1px; }}
-        .content {{ padding: 40px 30px; }}
-        .otp-box {{ background: #FAF9F8; border: 2px dashed #D4A59A; border-radius: 8px; padding: 30px; text-align: center; margin: 30px 0; }}
-        .otp-code {{ font-size: 42px; font-weight: 700; color: #D4A59A; letter-spacing: 12px; margin: 0; }}
-        .message {{ color: #2A2520; font-size: 16px; line-height: 1.6; margin: 20px 0; }}
-        .footer {{ background: #FAF9F8; padding: 20px 30px; text-align: center; color: #8B7E74; font-size: 13px; }}
-        .brand {{ color: #D4A59A; font-weight: 600; }}
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>🎬 BOOKORA</h1>
-        </div>
-        <div class="content">
-            <p class="message">Hello!</p>
-            <p class="message">Your One-Time Password (OTP) to verify your account is:</p>
-            <div class="otp-box">
-                <p class="otp-code">{otp}</p>
-            </div>
-            <p class="message">This code is valid for <strong>{OTP_TTL_MINUTES} minutes</strong>. Please do not share it with anyone.</p>
-            <p class="message">If you didn't request this code, please ignore this email.</p>
-        </div>
-        <div class="footer">
-            <p>© 2026 <span class="brand">Bookora</span> | Your Premium Movie Booking Experience</p>
-        </div>
-    </div>
+<body style="font-family: Arial, Helvetica, sans-serif; color: #222222; font-size: 15px; line-height: 1.5;">
+    <p>Hi,</p>
+    <p>Your Bookora verification code is:</p>
+    <p style="font-size: 26px; font-weight: bold; letter-spacing: 4px;">{otp}</p>
+    <p>This code expires in {OTP_TTL_MINUTES} minutes. Do not share it with anyone.</p>
+    <p>If you did not request this code, you can ignore this email.</p>
+    <p>Bookora</p>
 </body>
 </html>"""
 
@@ -1306,11 +1286,11 @@ def _build_otp_html(otp):
 def _build_otp_text(otp):
     """Render plain-text fallback body for OTP verification."""
     return (
-        f"Hello!\n\n"
-        f"Your One-Time Password (OTP) to verify your Bookora account is: {otp}\n\n"
-        f"This code is valid for {OTP_TTL_MINUTES} minutes. Please do not share it with anyone.\n"
-        f"If you didn't request this code, please ignore this email.\n\n"
-        f"© 2026 Bookora | Your Premium Movie Booking Experience\n"
+        f"Hi,\n\n"
+        f"Your Bookora verification code is: {otp}\n\n"
+        f"This code expires in {OTP_TTL_MINUTES} minutes. Do not share it with anyone.\n"
+        f"If you did not request this code, you can ignore this email.\n\n"
+        f"Bookora\n"
     )
 
 
@@ -1423,7 +1403,7 @@ def _send_email_smtp(email, otp, subject, html_content, text_content):
 def send_email_otp(email, otp):
     """Send OTP email using the configured email transport (HTTPS API or SMTP)."""
     try:
-        subject = 'Your Bookora Verification Code'
+        subject = f'{otp} is your Bookora verification code'
         html_content = _build_otp_html(otp)
         text_content = _build_otp_text(otp)
 

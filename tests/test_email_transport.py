@@ -226,5 +226,27 @@ class TestSendEmailOtpDispatcher(unittest.TestCase):
             mock_smtp.assert_called_once()
 
 
+class TestOtpEmailContent(unittest.TestCase):
+    """The OTP email must stay plain and transactional so it avoids spam filters."""
+
+    @patch.object(bookora, '_send_email_smtp', return_value=True)
+    def test_subject_and_bodies_passed_to_transport(self, mock_smtp):
+        with patch.object(bookora, '_get_email_provider', return_value='smtp'):
+            self.assertTrue(bookora.send_email_otp('user@example.com', '012345'))
+
+        _, _, subject, html_content, text_content = mock_smtp.call_args[0]
+        self.assertEqual(subject, '012345 is your Bookora verification code')
+        expiry = f'expires in {bookora.OTP_TTL_MINUTES} minutes'
+        for body in (html_content, text_content):
+            self.assertIn('012345', body)
+            self.assertIn(expiry, body)
+
+    def test_html_has_no_promotional_markup(self):
+        html_content = bookora._build_otp_html('012345')
+        self.assertTrue(html_content.isascii(), 'emoji or other non-ASCII in OTP email')
+        for marker in ('<style', 'gradient', '<img', '<a '):
+            self.assertNotIn(marker, html_content)
+
+
 if __name__ == '__main__':
     unittest.main()
