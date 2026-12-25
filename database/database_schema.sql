@@ -172,6 +172,36 @@ CREATE TABLE IF NOT EXISTS bookings (
 );
 
 -- ============================================
+-- THEATRE ADMINS
+-- Keyed by email so an admin can be added before their first sign-in.
+-- ============================================
+CREATE TABLE IF NOT EXISTS theatre_admins (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    theatre_id INT NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_theatre_admins_theatre FOREIGN KEY (theatre_id) REFERENCES theatres(id) ON DELETE CASCADE,
+    UNIQUE KEY unique_theatre_admin (theatre_id, email),
+    INDEX idx_theatre_admin_email (email)
+);
+
+-- ============================================
+-- SCREENS
+-- layout format: see services/seat_layouts.py
+-- ============================================
+CREATE TABLE IF NOT EXISTS screens (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    theatre_id INT NOT NULL,
+    name VARCHAR(50) NOT NULL,
+    layout JSON NOT NULL,
+    capacity INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_screens_theatre FOREIGN KEY (theatre_id) REFERENCES theatres(id) ON DELETE CASCADE,
+    UNIQUE KEY unique_screen_name (theatre_id, name)
+);
+
+-- ============================================
 -- SEED DATA - AHMEDABAD THEATRES
 -- ============================================
 INSERT INTO theatres (name, city, address) VALUES

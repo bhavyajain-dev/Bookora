@@ -1,5 +1,7 @@
 # Ignore environment variables file
 .env
+.env.*
+!.env.example
 
 # Secrets / service-account credentials (never commit)
 *-credentials.json
@@ -39,3 +41,6 @@ BOOKING_FLOW_EXPLAINED.md
 DEPLOYMENT_READINESS_REPORT.md
 functional_check.py
 
+# Research reports and notes (kept on this Mac only)
+reports/
+research_notes/

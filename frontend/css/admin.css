@@ -1,0 +1,211 @@
+/* ==========================================
+   ADMIN PANEL
+   Uses the colour and font variables from styles.css
+   ========================================== */
+
+/* styles.css paints translucent gradients, so give them a solid base. */
+body { background-color: var(--bg-primary); }
+
+.admin-main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 112px 24px 64px;
+}
+
+.admin-role {
+    margin-right: 1rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: var(--accent-pink-light);
+    color: var(--cta-red-hover);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.admin-back {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+.admin-back:hover { color: var(--cta-red); }
+
+.admin-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+.admin-head h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2vw + 0.8rem, 2.25rem);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.admin-head p { margin: 0.25rem 0 0; color: var(--text-secondary); }
+
+.admin-card {
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    box-shadow: 0 2px 12px var(--shadow-soft);
+}
+.admin-card > h2 {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+.admin-hint { margin: 0 0 1rem; color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Buttons */
+.admin-btn {
+    min-height: 42px;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--border-pink);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-weight: 500;
+    transition: var(--transition-fast);
+}
+.admin-btn:hover { background: var(--accent-pink-light); }
+.admin-btn.primary { background: var(--cta-red); border-color: var(--cta-red); color: #fff; }
+.admin-btn.primary:hover { background: var(--cta-red-hover); }
+.admin-btn.danger { color: var(--cta-red); }
+.admin-btn.small { min-height: 34px; padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+.admin-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.admin-main :focus-visible { outline: 2px solid var(--cta-red); outline-offset: 2px; }
+
+/* Forms */
+.admin-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; }
+.admin-field { display: flex; flex: 1 1 180px; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.admin-field.narrow { flex: 0 1 130px; }
+.admin-field span { color: var(--text-secondary); font-size: 0.85rem; font-weight: 500; }
+.admin-main input,
+.admin-main select {
+    width: 100%;
+    min-height: 42px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text-primary);
+}
+
+/* Lists */
+.theatre-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+.theatre-tile {
+    display: block;
+    padding: 1.4rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    box-shadow: 0 2px 12px var(--shadow-soft);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+.theatre-tile:hover { border-color: var(--accent-pink); color: var(--text-primary); box-shadow: 0 6px 20px var(--shadow-hover); }
+.theatre-tile h2 { margin: 0; font-family: var(--font-display); font-size: 1.2rem; overflow-wrap: anywhere; }
+.theatre-tile p { margin: 0.2rem 0 1rem; color: var(--text-secondary); font-size: 0.9rem; }
+.theatre-tile strong { font-size: 0.9rem; font-weight: 500; color: var(--cta-red-hover); }
+
+.admin-list { margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.admin-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-light);
+    overflow-wrap: anywhere;
+}
+.admin-list small { display: block; color: var(--text-secondary); }
+.admin-empty { margin: 0.75rem 0 0; padding: 1.25rem; border: 1px dashed var(--border-pink); border-radius: 10px; color: var(--text-secondary); text-align: center; }
+
+/* Seat layout editor */
+.editor-grid { display: grid; grid-template-columns: minmax(280px, 330px) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.type-row { display: grid; grid-template-columns: 16px minmax(0, 1fr) 76px 30px; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+.type-row input { padding-inline: 0.6rem; }
+.type-swatch { width: 16px; height: 16px; border-radius: 4px; background: var(--seat); }
+.icon-btn { width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--text-secondary); }
+.icon-btn:hover:not(:disabled) { background: var(--accent-pink-light); color: var(--cta-red); }
+.icon-btn:disabled { opacity: 0.35; }
+
+.seat-stage { overflow-x: auto; padding-bottom: 0.5rem; }
+.seat-stage-inner { width: max-content; min-width: 100%; }
+.screen-bar {
+    width: min(70%, 460px);
+    margin: 0 auto 1.75rem;
+    padding-top: 0.5rem;
+    border-top: 4px solid var(--accent-pink);
+    border-radius: 50% 50% 0 0 / 12px 12px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-align: center;
+}
+.seat-row { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 4px; }
+.seat-row.space-after { margin-bottom: 30px; }
+.seat-row-label { width: 1.2rem; font-weight: 600; text-align: center; }
+.seat-cells { display: flex; gap: 4px; }
+.seat-cell {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid rgba(42, 37, 32, 0.18);
+    border-radius: 7px 7px 4px 4px;
+    background: var(--seat);
+    color: var(--seat-ink);
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+.seat-cell.gap { border: 1px dashed var(--border-pink); background: transparent; color: transparent; }
+.seat-cell:hover { box-shadow: 0 0 0 2px var(--accent-pink); }
+/* Stays in view when a wide row scrolls sideways. */
+.row-tools { position: sticky; right: 0; display: flex; align-items: center; padding-left: 0.25rem; background: var(--bg-card); }
+.row-tools select { width: 100px; min-height: 32px; padding: 0.2rem 0.4rem; font-size: 0.82rem; }
+.row-tools .icon-btn[aria-pressed="true"] { background: var(--accent-pink-soft); color: var(--text-primary); }
+
+.editor-save { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border-light); }
+
+.admin-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    z-index: 1100;
+    max-width: calc(100vw - 32px);
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    background: var(--text-primary);
+    color: #fff;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.admin-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.admin-toast.error { background: var(--cta-red-hover); }
+
+@media (max-width: 1199.98px) {
+    .editor-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+@media (max-width: 991.98px) {
+    .admin-main { padding: 96px 16px 48px; }
+}
+
+/* On a phone, sticky row controls would cover most of the seats. */
+@media (max-width: 599.98px) {
+    .admin-card { padding: 1.1rem; }
+    .row-tools { position: static; }
+}

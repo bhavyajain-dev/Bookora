@@ -40,6 +40,9 @@ services:
       - type: rewrite
         source: /saved-movies
         destination: /saved-movies.html
+      - type: rewrite
+        source: /admin
+        destination: /admin.html
 
   # ----------------------------------------------------------------------------
   # 2. BACKEND FLASK WEB SERVICE

@@ -38,6 +38,7 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from functools import wraps
 from dotenv import load_dotenv
+from admin_api import create_admin_blueprint
 from services.show_maintenance import business_now, maintain_upcoming_shows
 
 # Load environment variables
@@ -2377,8 +2378,17 @@ def cancel_booking():
         # booking cancelled and then raised, leaving the seats booked forever.
         seat_ids = json.loads(booking['seat_ids'])
 
-        # Update booking status to CANCELLED
-        cursor.execute("UPDATE bookings SET status = 'CANCELLED' WHERE id = %s", (booking_id,))
+        # Only one request may cancel a booking. The SELECT above takes no lock,
+        # so a second cancel can also have seen it as CONFIRMED; its UPDATE then
+        # waits for the first and matches no row. Without this check it would
+        # release seats that another customer may have booked in between.
+        cursor.execute(
+            "UPDATE bookings SET status = 'CANCELLED' WHERE id = %s AND user_id = %s AND status = 'CONFIRMED'",
+            (booking_id, user_id)
+        )
+        if cursor.rowcount != 1:
+            conn.rollback()
+            return jsonify({'success': False, 'message': 'Booking not found or already cancelled'}), 404
 
         # Release seats - update seats to available
         for seat_id in seat_ids:
@@ -2554,6 +2564,17 @@ def create_booking():
             cursor.close()
         if conn:
             conn.close()
+
+# ============================================
+# ADMIN PANEL APIs (see admin_api.py)
+# ============================================
+
+app.register_blueprint(create_admin_blueprint(
+    get_db=lambda: get_db(),  # looked up per call so tests can patch app.get_db
+    login_required=login_required,
+    server_error=_server_error,
+    is_valid_email=is_valid_email,
+))
 
 # ============================================
 # OPERATIONS

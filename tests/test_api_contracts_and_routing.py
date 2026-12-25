@@ -371,9 +371,35 @@ class TestApiContractsAndSplitArchitecture(unittest.TestCase):
                 'status': 'CONFIRMED', 'show_date': date.today() + timedelta(days=1), 'show_time': time(22, 0)
             }
         ]
+        mock_cursor.rowcount = 1
         resp = self.client.post('/api/cancel-booking', json={'booking_id': 55}, headers={'Origin': 'http://localhost:3000'})
         self.assertEqual(resp.status_code, 200)
         self.assertTrue(resp.get_json()['success'])
+
+    @patch('app.get_db')
+    def test_cancel_that_lost_the_race_releases_no_seats(self, mock_get_db):
+        mock_conn = MagicMock()
+        mock_cursor = MagicMock()
+        mock_get_db.return_value = mock_conn
+        mock_conn.cursor.return_value = mock_cursor
+        with self.client.session_transaction() as sess:
+            sess['user_id'] = 1
+
+        # The booking still looked CONFIRMED, but another request cancelled it first.
+        mock_cursor.fetchone.side_effect = [
+            {'id': 1, 'name': 'User', 'email': 'u@e.com', 'phone': None},
+            {
+                'id': 55, 'user_id': 1, 'show_id': 10, 'seat_ids': '[101]',
+                'status': 'CONFIRMED', 'show_date': date.today() + timedelta(days=1), 'show_time': time(22, 0)
+            }
+        ]
+        mock_cursor.rowcount = 0
+        resp = self.client.post('/api/cancel-booking', json={'booking_id': 55})
+
+        self.assertEqual(resp.status_code, 404)
+        statements = [call.args[0] for call in mock_cursor.execute.call_args_list]
+        self.assertFalse([sql for sql in statements if 'UPDATE seats' in sql])
+        mock_conn.commit.assert_not_called()
 
 
 if __name__ == '__main__':
